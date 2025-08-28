@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>I-Lens - 언어발달 자가점검</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 국가 선택 화면 -->
+        <div id="country-selection" class="screen active">
+            <div class="container">
+                <div class="logo-section">
+                    <h1 class="app-title">I-Lens</h1>
+                    <p class="app-subtitle">언어발달 자가점검</p>
+                </div>
+                
+                <div class="country-grid">
+                    <div class="country-item" data-lang="ko" data-country="kr">
+                        <div class="flag">🇰🇷</div>
+                        <span class="country-name">한국어</span>
+                    </div>
+                    <div class="country-item" data-lang="en" data-country="us">
+                        <div class="flag">🇺🇸</div>
+                        <span class="country-name">English</span>
+                    </div>
+                    <div class="country-item" data-lang="vi" data-country="vn">
+                        <div class="flag">🇻🇳</div>
+                        <span class="country-name">Tiếng Việt</span>
+                    </div>
+                    <div class="country-item" data-lang="zh" data-country="cn">
+                        <div class="flag">🇨🇳</div>
+                        <span class="country-name">中文</span>
+                    </div>
+                    <div class="country-item" data-lang="ja" data-country="jp">
+                        <div class="flag">🇯🇵</div>
+                        <span class="country-name">日本語</span>
+                    </div>
+                    <div class="country-item" data-lang="other" data-country="other">
+                        <div class="flag">🌍</div>
+                        <span class="country-name">기타</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 연령 선택 화면 -->
+        <div id="age-selection" class="screen">
+            <div class="container">
+                <div class="header">
+                    <button class="back-btn" onclick="goBack()">←</button>
+                    <h2 class="screen-title">자녀의 연령을 선택해주세요</h2>
+                </div>
+                
+                <div class="age-options">
+                    <div class="age-option" data-age="2">
+                        <div class="age-illustration">👶</div>
+                        <div class="age-label">만 2세</div>
+                        <div class="age-description">24개월 ~ 35개월</div>
+                        <div class="age-feature">첫 단어와 간단한 문장</div>
+                    </div>
+                    <div class="age-option" data-age="3">
+                        <div class="age-illustration">🧒</div>
+                        <div class="age-label">만 3세</div>
+                        <div class="age-description">36개월 ~ 47개월</div>
+                        <div class="age-feature">문장 구성과 질문 답변</div>
+                    </div>
+                    <div class="age-option" data-age="4">
+                        <div class="age-illustration">👧</div>
+                        <div class="age-label">만 4세</div>
+                        <div class="age-description">48개월 ~ 59개월</div>
+                        <div class="age-feature">복잡한 표현과 추상 개념</div>
+                    </div>
+                    <div class="age-option" data-age="5">
+                        <div class="age-illustration">👦</div>
+                        <div class="age-label">만 5세</div>
+                        <div class="age-description">60개월 ~ 71개월</div>
+                        <div class="age-feature">학습 언어와 이야기 구성</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 언어발달 징후 선택 화면 -->
+        <div id="symptoms-selection" class="screen">
+            <div class="container">
+                <div class="header">
+                    <button class="back-btn" onclick="goBack()">←</button>
+                    <h2 class="screen-title">언어발달 징후 확인</h2>
+                    <p class="screen-subtitle">자녀의 언어발달 상황을 확인해보세요</p>
+                </div>
+                
+                <div class="question-container" id="question-container">
+                    <!-- 동적으로 생성됨 -->
+                </div>
+                
+                <div class="question-navigation">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="question-counter" id="question-counter">1 / 5</div>
+                </div>
+                
+                <div class="bottom-actions">
+                    <button class="secondary-btn" id="prev-question" style="display: none;">이전</button>
+                    <div class="progress-info">
+                        <span>답변을 선택하면 자동으로 다음으로 진행됩니다</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 결과 화면 -->
+        <div id="results" class="screen">
+            <div class="container">
+                <div class="header">
+                    <button class="back-btn" onclick="goBack()">←</button>
+                    <h2 class="screen-title">검사 결과</h2>
+                </div>
+                
+                <div class="result-content">
+                    <div class="result-summary">
+                        <div class="result-icon" id="result-icon">🎯</div>
+                        <h3 class="result-title" id="result-title">결과 제목</h3>
+                        <p class="result-description" id="result-description">결과 설명</p>
+                    </div>
+                    
+                    <div class="result-details">
+                        <h4>선택한 징후</h4>
+                        <ul id="selected-symptoms-list">
+                            <!-- 동적으로 생성됨 -->
+                        </ul>
+                    </div>
+                    
+                    <div class="recommendations">
+                        <h4>권장사항</h4>
+                        <div id="recommendations-content">
+                            <!-- 동적으로 생성됨 -->
+                        </div>
+                    </div>
+                    
+                    <div class="care-tips">
+                        <h4>케어 팁</h4>
+                        <div id="care-tips-content">
+                            <!-- 동적으로 생성됨 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bottom-actions">
+                    <button class="secondary-btn" onclick="restartTest()">다시 검사하기</button>
+                    <button class="primary-btn" onclick="showParentInfo()">부모 정보 보기</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 부모 정보 화면 -->
+        <div id="parent-info" class="screen">
+            <div class="container">
+                <div class="header">
+                    <button class="back-btn" onclick="goBack()">←</button>
+                    <h2 class="screen-title">부모를 위한 정보</h2>
+                </div>
+                
+                <div class="info-tabs">
+                    <div class="tab-header">
+                        <div class="tab-item active" data-tab="medical">의료기관 안내</div>
+                        <div class="tab-item" data-tab="development">성장단계 정보</div>
+                        <div class="tab-item" data-tab="support">추가 지원정보</div>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <!-- 의료기관 안내 탭 -->
+                        <div class="tab-panel active" id="medical-tab">
+                            <div class="info-section">
+                                <h3>방문할 의료기관 및 준비 안내</h3>
+                                
+                                <div class="info-card">
+                                    <h4>① 진료과목 및 기관 선택</h4>
+                                    <div class="institution-type">
+                                        <h5>소아청소년과</h5>
+                                        <p>언어발달 선별검사(PRES, SELSI) 및 2차 정밀진단</p>
+                                        <p class="highlight">'소아발달클리닉' 또는 '언어발달클리닉' 전문센터가 있는 대형 병원 권장</p>
+                                        <p class="reference">참고: 국가건강정보포털 '언어장애(아동)'</p>
+                                    </div>
+                                    
+                                    <div class="institution-type">
+                                        <h5>언어재활치료센터(언어치료실)</h5>
+                                        <p>언어·발음·음운음성 문제 전문 치료</p>
+                                        <p>언어재활사, 청능사(청력검사 병행) 상주</p>
+                                        <p class="reference">참고: K-DST 발달선별검사 기관 목록 (육아종합지원센터)</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h4>② 예약 및 안내</h4>
+                                    <div class="appointment-info">
+                                        <h5>사전 예약:</h5>
+                                        <ul>
+                                            <li>소아청소년과 → 전화/온라인(병원 홈페이지) 예약</li>
+                                            <li>언어재활치료 → 지역 보건소·육아종합센터 또는 직접 센터에 문의</li>
+                                        </ul>
+                                        
+                                        <h5>준비물:</h5>
+                                        <ul>
+                                            <li>자녀의 신분증(주민등록등본 또는 의료보험증)</li>
+                                            <li>기존 건강검진·검사 결과지(ASQ·K-DST·SELSI 등)</li>
+                                            <li>자가진단 기록(15·24·36개월 언어발달 체크리스트)</li>
+                                            <li>부모 메모: 주요 의심징후(발생 시기·횟수·상황)</li>
+                                        </ul>
+                                        
+                                        <h5>사전 팁:</h5>
+                                        <ul>
+                                            <li>검사 전 2일간 자녀의 언어행동(단어 사용량·문장 구성 등)을 짧게 기록</li>
+                                            <li>편안한 의복 착용, 검사 중 긴장 완화용 간식·장난감 준비</li>
+                                            <li>검사 절차(부모 보고 vs 직접검사) 확인 후 해당 방식에 맞게 수면·식사 조절</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 성장단계 정보 탭 -->
+                        <div class="tab-panel" id="development-tab">
+                            <div class="info-section">
+                                <h3>언어발달 성장단계·징후·부모지원</h3>
+                                
+                                <div class="info-card">
+                                    <h4>① 연령별 성장단계</h4>
+                                    <div class="growth-table">
+                                        <div class="table-header">
+                                            <div class="col-age">연령</div>
+                                            <div class="col-feature">언어발달 특징</div>
+                                            <div class="col-example">대표 행동 예시</div>
+                                        </div>
+                                        <div class="table-row">
+                                            <div class="col-age">만 2세</div>
+                                            <div class="col-feature">어휘 폭발기 (하루 3-4개 단어 습득)</div>
+                                            <div class="col-example">50–200단어, 2단어 조합 시작</div>
+                                        </div>
+                                        <div class="table-row">
+                                            <div class="col-age">만 3세</div>
+                                            <div class="col-feature">문법 형태소 출현기</div>
+                                            <div class="col-example">3–4단어 문장, 조사의 사용 시작</div>
+                                        </div>
+                                        <div class="table-row">
+                                            <div class="col-age">만 4세</div>
+                                            <div class="col-feature">복문 사용기 ('~때문에', '~하면')</div>
+                                            <div class="col-example">추상 개념 표현(색, 크기, 수)</div>
+                                        </div>
+                                        <div class="table-row">
+                                            <div class="col-age">만 5세</div>
+                                            <div class="col-feature">학습준비기·메타언어 인식</div>
+                                            <div class="col-example">학습언어(분류, 비교, 순서), 음운인식</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h4>② 지연이 의심되는 징후</h4>
+                                    <ul class="warning-signs">
+                                        <li><strong>만 2세:</strong> 50개 미만 어휘, 2단어 조합 없음</li>
+                                        <li><strong>만 3세:</strong> 200개 미만 어휘, 3단어 문장 불가</li>
+                                        <li><strong>만 4세:</strong> 복문 전혀 사용 안 함, 추상 개념 언어 표현 어려움</li>
+                                        <li><strong>만 5세:</strong> 1,500개 미만 어휘, 음운(첫소리·끝소리) 인식 미흡</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h4>③ 부모가 도와주면 좋은 부분</h4>
+                                    <ul class="parent-support">
+                                        <li><strong>일상 자극:</strong> 매일 5–10분 그림책 읽기, 노래 부르기, 주변 사물 이름 맞히기</li>
+                                        <li><strong>양방향 대화:</strong> 질문 후 충분한 기다림과 칭찬, 자녀가 말을 완성하도록 격려</li>
+                                        <li><strong>모방 놀이:</strong> 어른 말투·행동을 모방하게 하고, 리듬·운율 중심 놀이로 음운 자극</li>
+                                        <li><strong>의미 이해 확인:</strong> 지시 수행 놀이("블록 다 가져와서 쌓아볼까?")</li>
+                                        <li><strong>다언어 환경 조성(다문화 가정):</strong> 모국어와 한국어 각각 충분히 노출</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 추가 지원정보 탭 -->
+                        <div class="tab-panel" id="support-tab">
+                            <div class="info-section">
+                                <h3>추가 지원정보: 심리지원 · 부모네트워크</h3>
+                                
+                                <div class="info-card">
+                                    <h4>🔗 부모 심리지원 프로그램</h4>
+                                    <ul class="support-list">
+                                        <li><strong>발달장애인 부모 심리지원센터:</strong> 무료 상담·심리치료 제공</li>
+                                        <li><strong>지역 육아종합지원센터:</strong> 부모교육·상담 프로그램 상시 운영</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h4>🤝 부모 네트워크 및 커뮤니티</h4>
+                                    <ul class="support-list">
+                                        <li><strong>EBS 부모교실:</strong> 언어발달 동영상 강좌 및 Q&A</li>
+                                        <li><strong>육아포털 (아이사랑, 맘스홀릭):</strong> 선배 부모 경험 공유, 전문가 칼럼</li>
+                                        <li><strong>SNS 그룹:</strong> 지역별·장애별 부모 모임에서 정보·위로 교환</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bottom-actions">
+                    <button class="secondary-btn" onclick="goBack()">뒤로 가기</button>
+                    <button class="primary-btn" onclick="shareResults()">결과 공유하기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
